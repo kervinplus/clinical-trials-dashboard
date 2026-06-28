@@ -47,12 +47,12 @@ export async function fetchTrials(condition, { maxResults = 300, signal } = {}) 
     } catch (err) {
       if (err.name === 'AbortError') throw err;
       throw new Error(
-        'No se pudo conectar con ClinicalTrials.gov. Revisá tu conexión e intentá de nuevo.'
+        'Could not reach ClinicalTrials.gov. Check your connection and try again.'
       );
     }
 
     if (!response.ok) {
-      throw new Error(`ClinicalTrials.gov respondió con un error (HTTP ${response.status}).`);
+      throw new Error(`ClinicalTrials.gov returned an error (HTTP ${response.status}).`);
     }
 
     const data = await response.json();
